@@ -6,7 +6,7 @@
 
 Milky 服务监听的地址\
 基于 C# HttpListener 的 Prefix\
-因此监听所有接口应使用 "*" 或 "+" 而不是 "0.0.0.0"
+因此监听所有接口应使用 "\*" 或 "+" 而不是 "0.0.0.0"
 具体参考 [Microsoft Learn - System.Net.HttpListener](https://learn.microsoft.com/zh-cn/dotnet/fundamentals/runtime-libraries/system-net-httplistener), 大部分使用使用 "*" 即可
 
 ::: warning 注意
