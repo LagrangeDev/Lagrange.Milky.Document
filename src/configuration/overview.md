@@ -7,12 +7,12 @@
 ```json5
 {
     "$schema": "https://raw.githubusercontent.com/LagrangeDev/LagrangeV2/refs/heads/main/Lagrange.Milky/Resources/appsettings_schema.json",
-    "Logging": {
+    "Logging": { // 日志相关配置
         "LogLevel": {
             "Default": "Information",
         },
     },
-    "Core": {
+    "Core": { // Lagrange.Core 相关配置
         "Server": {
             "AutoReconnect": true,
             "UseIPv6Network": false,
@@ -32,7 +32,7 @@
             "UseOnlineCaptchaResolver": true,
         },
     },
-    "Milky": {
+    "Milky": { // Milky 相关配置
         "Host": "127.0.0.1",
         "Port": 3000,
         "Prefix": "/",
