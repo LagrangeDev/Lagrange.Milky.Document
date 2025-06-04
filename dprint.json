@@ -14,7 +14,8 @@
     },
     "excludes": [
         "**/node_modules",
-        "**/*-lock.json"
+        "/pnpm-lock.yaml",
+        "/pnpm-workspace.yaml"
     ],
     "plugins": [
         "https://plugins.dprint.dev/typescript-0.95.5.wasm",
