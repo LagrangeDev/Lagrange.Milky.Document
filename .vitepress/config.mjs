@@ -3,6 +3,7 @@ import { defineConfig } from "vitepress";
 export default defineConfig({
     title: "Lagrange.Milky",
     description: "Lagrange.Milky 使用手册",
+    base: "/Lagrange.Milky.Document/",
     cleanUrls: true,
     srcDir: "src",
     themeConfig: {
