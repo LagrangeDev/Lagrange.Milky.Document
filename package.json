@@ -1,0 +1,11 @@
+{
+    "scripts": {
+        "dev": "vitepress dev",
+        "build": "vitepress build",
+        "preview": "vitepress preview"
+    },
+    "devDependencies": {
+        "dprint": "^0.50.0",
+        "vitepress": "^1.6.3"
+    }
+}
