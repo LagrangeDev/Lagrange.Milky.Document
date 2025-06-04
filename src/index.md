@@ -8,6 +8,8 @@ hero:
   actions:
     - text: 快速开始
       link: /getting-started/download
+    - text: 配置
+      link: /configuration/overview
     - theme: "alt"
       text: Github
       link: https://github.com/LagrangeDev/LagrangeV2/tree/main/Lagrange.Milky

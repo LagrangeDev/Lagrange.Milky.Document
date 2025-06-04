@@ -21,25 +21,23 @@ export default defineConfig({
             { icon: "github", link: "https://github.com/LagrangeDev/LagrangeV2/tree/main/Lagrange.Milky" },
         ],
         sidebar: {
-            "/getting-started/": [
-                {
-                    text: "快速开始",
-                    items: [
-                        {
-                            text: "下载",
-                            link: "/getting-started/download",
-                        },
-                        {
-                            text: "运行",
-                            link: "/getting-started/run",
-                        },
-                    ],
-                },
-                {
-                    text: "配置",
-                    link: "/configuration/overview",
-                },
-            ],
+            "/getting-started/": [{
+                text: "快速开始",
+                items: [
+                    {
+                        text: "下载",
+                        link: "/getting-started/download",
+                    },
+                    {
+                        text: "运行",
+                        link: "/getting-started/run",
+                    },
+                    {
+                        text: "Q&A",
+                        link: "/getting-started/qa",
+                    },
+                ],
+            }],
             "/configuration": [{
                 text: "配置",
                 items: [
@@ -60,10 +58,7 @@ export default defineConfig({
                         link: "/configuration/milky",
                     },
                 ],
-            }],
-            "/reference/": [{
-                text: "配置",
-            }],
+            }]
         },
         outline: {
             level: [2, 4],
