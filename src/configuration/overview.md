@@ -37,7 +37,7 @@
         "Port": 3000,
         "Prefix": "/",
         "AccessToken": null,
-        "WebSocket": {},
+        "EnabledWebSocket": true,
         "WebHook": null,
         "Message": {
             "IgnoreBotMessage": false,

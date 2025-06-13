@@ -71,17 +71,17 @@ Milky 服务用于验证的 Token\
 }
 ```
 
-### Milky.WebSocket
+### Milky.EnabledWebSocket
 
-- 类型: `object | null`
-- 默认值: `{ }`
+- 类型: `boolean`
+- 默认值: `"true"`
 
-设置为 `null` 以禁用 WebSocket 服务
+是否开启 WebSocket 服务
 
 ```json5
 {
     "Milky": {
-        "WebSocket": {}
+        "EnabledWebSocket": true
     }
 }
 ```
@@ -119,7 +119,7 @@ WebHook 目标 URL
 
 ### Milky.Message.IgnoreBotMessage
 
-- 类型: `bool`
+- 类型: `boolean`
 - 默认值: `false`
 
 是否忽略 Bot 自己发送的消息
