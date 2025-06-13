@@ -10,7 +10,7 @@ export default defineConfig({
         nav: [
             {
                 text: "快速开始",
-                link: "/getting-started/download",
+                link: "/getting-started/read-milky-document",
             },
             {
                 text: "配置",
