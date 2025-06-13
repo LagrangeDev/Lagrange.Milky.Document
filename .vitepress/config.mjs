@@ -25,6 +25,10 @@ export default defineConfig({
                 text: "快速开始",
                 items: [
                     {
+                        text: "阅读 Milky 文档",
+                        link: "/getting-started/read-milky-document",
+                    },
+                    {
                         text: "下载",
                         link: "/getting-started/download",
                     },
