@@ -36,8 +36,16 @@
         "Host": "127.0.0.1",
         "Port": 3000,
         "Prefix": "/",
-        "UseWebSocket": true,
-        "WebHook": null
+        "AccessToken": null,
+        "WebSocket": {},
+        "WebHook": null,
+        "Message": {
+            "IgnoreBotMessage": false,
+            "Cache": {
+                "Policy": "LRU",
+                "Capacity": 1000,
+            },
+        },
     },
 }
 

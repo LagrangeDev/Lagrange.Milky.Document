@@ -55,18 +55,33 @@ Milky 服务监听的路径前缀\
 }
 ```
 
-### Milky.UseWebSocket
+### Milky.AccessToken
 
-- 类型: `boolean`
-- 默认值: `true`
+- 类型: `string`
+- 默认值: `null`
 
-是否使用 WebSocket 服务\
-为 `false` 时将关闭 ws 服务, 无法再通过 `/event` 路径获取事件
+Milky 服务用于验证的 Token\
+设置为 null 关闭验证
 
 ```json5
 {
     "Milky": {
-        "UseWebSocket": true
+        "AccessToken": null
+    }
+}
+```
+
+### Milky.WebSocket
+
+- 类型: `object | null`
+- 默认值: `{ }`
+
+设置为 `null` 以禁用 WebSocket 服务
+
+```json5
+{
+    "Milky": {
+        "WebSocket": {}
     }
 }
 ```
@@ -76,7 +91,7 @@ Milky 服务监听的路径前缀\
 - 类型: `object | null`
 - 默认值: `null`
 
-设置为 null 以禁用 WebHook 服务
+设置为 `null` 以禁用 WebHook 服务
 
 ```json5
 {
@@ -97,6 +112,62 @@ WebHook 目标 URL
     "Milky": {
         "WebHook": {
             "Url": "http://127.0.0.1:3001/webhook"
+        }
+    }
+}
+```
+
+### Milky.Message.IgnoreBotMessage
+
+- 类型: `bool`
+- 默认值: `false`
+
+是否忽略 Bot 自己发送的消息
+
+```json5
+{
+    "Milky": {
+        "Message": {
+            "IgnoreBotMessage": false
+        }
+    }
+}
+```
+
+### Milky.Message.Cache.Policy
+
+- 类型: `enum`
+- 默认值: `"LRU"`
+- 可用值: `"LRU"` `"FIFO"`
+
+消息缓存所使用的淘汰策略
+
+```json5
+{
+    "Milky": {
+        "Message": {
+            "Cache": {
+                "Policy": "LRU"
+            }
+        }
+    }
+}
+```
+
+### Milky.Message.Cache.Capacity
+
+- 类型: `number`
+- 默认值: `1000`
+
+消息缓存最大容量
+
+```json5
+{
+    "Milky": {
+        "Message": {
+            "Cache": {
+                "Policy": 1000
+            }
         }
     }
 }
