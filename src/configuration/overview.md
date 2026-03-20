@@ -19,8 +19,8 @@
             "GetOptimumServer": true,
         },
         "Signer": {
-            "Base": "https://sign.lagrangecore.org/api/sign",
-            "Version": "30366",
+            "Url": "https://sign.lagrangecore.org",
+            "Token": null,
             "ProxyUrl": null,
         },
         "Login": {

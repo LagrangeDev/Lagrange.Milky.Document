@@ -30,6 +30,7 @@ chmod +x ./Lagrange.Milky
 ::: info 信息
 第一次启动时将会提示 `Please edit the configuration file and press any key to continue starting the application.`\
 此时可以根据 [Configuration](../configuration/overview.md) 修改生成的默认配置文件\
+请务必参考 [SignApiGuide](https://github.com/LagrangeDev/SignApiGuide) 填写 Signer 的 Token 以及 Login 的 Uin\
 然后按任意键继续启动
 :::
 

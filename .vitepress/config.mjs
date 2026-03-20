@@ -10,7 +10,7 @@ export default defineConfig({
         nav: [
             {
                 text: "快速开始",
-                link: "/getting-started/read-milky-document",
+                link: "/getting-started/overview",
             },
             {
                 text: "配置",
@@ -25,8 +25,8 @@ export default defineConfig({
                 text: "快速开始",
                 items: [
                     {
-                        text: "阅读 Milky 文档",
-                        link: "/getting-started/read-milky-document",
+                        text: "总览",
+                        link: "/getting-started/overview",
                     },
                     {
                         text: "下载",
@@ -35,6 +35,10 @@ export default defineConfig({
                     {
                         text: "运行",
                         link: "/getting-started/run",
+                    },
+                     {
+                        text: "对接框架",
+                        link: "/getting-started/integrate-framework",
                     },
                     {
                         text: "Q&A",
