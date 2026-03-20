@@ -7,7 +7,7 @@ hero:
   tagline: 基于 Lagrange.Core V2 的 Milky 协议实现
   actions:
     - text: 快速开始
-      link: /getting-started/read-milky-document
+      link: /getting-started/overview
     - text: 配置
       link: /configuration/overview
     - theme: "alt"

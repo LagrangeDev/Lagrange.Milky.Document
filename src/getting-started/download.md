@@ -12,5 +12,6 @@
 | ----------- | ------------------------ |
 | Windows x64 | Lagrange.Milky-win-x64   |
 | Linux x64   | Lagrange.Milky-linux-x64 |
+| macOS arm64 | Lagrange.Milky-osx-arm64 |
 
 2. 解压下载的压缩包
