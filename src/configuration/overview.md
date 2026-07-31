@@ -1,52 +1,65 @@
 # 配置
 
-配置文件总是从当前工作目录的 `./appsettings.jsonc` 解析
+配置文件总是从当前工作目录的 `./appsettings.json` 解析
 
-其是一个 **JSONC** 文件, 支持注释和尾随逗号
+其是一个 **JSON5** 文件, 支持注释和尾随逗号
 
 ```json5
 {
-    "$schema": "https://raw.githubusercontent.com/LagrangeDev/LagrangeV2/refs/heads/main/Lagrange.Milky/Resources/appsettings_schema.json",
-    "Logging": { // 日志相关配置
+    "Logging": {
         "LogLevel": {
-            "Default": "Information",
-        },
+            "Default": "Information"
+        }
     },
-    "Core": { // Lagrange.Core 相关配置
-        "Server": {
-            "AutoReconnect": true,
-            "UseIPv6Network": false,
-            "GetOptimumServer": true,
-        },
-        "Signer": {
-            "Base": "https://sign.lagrangecore.org/api/sign",
-            "Version": "30366",
-            "ProxyUrl": null,
+    "Lagrange": {
+        "Protocol": {
+            "Signer": {
+                "BaseUrl": "https://sign.lagrangecore.org/api/",
+                "Token": ""
+                // "ProxyUrl": null // url, only http
+            }
         },
         "Login": {
-            "Uin": 0,
-            "Password": null,
-            "DeviceName": "LGR-Milky",
-            "AutoReLogin": true,
-            "CompatibleQrCode": false,
-            "UseOnlineCaptchaResolver": true,
-        },
+            "Uin": 0 // Must be set
+            // "Passwrod": null // string
+            // "AutoReLogin": true
+            // "UseOnlineCaptchResolver": true
+        }
+        // "Server": {
+        //     "AutoReconnect": true
+        //     "UseIPv6Network": false
+        //     "GetOptimumServer": true
+        // }
+        // "QrCode": {
+        //     "Compatible": false
+        // }
     },
-    "Milky": { // Milky 相关配置
-        "Host": "127.0.0.1",
-        "Port": 3000,
-        "Prefix": "/",
-        "AccessToken": null,
-        "EnabledWebSocket": true,
-        "WebHook": null,
-        "Message": {
-            "IgnoreBotMessage": false,
-            "Cache": {
-                "Policy": "LRU",
-                "Capacity": 1000,
-            },
+    "Milky": {
+        // "AccessToken": null, // string
+        "HttpServer": {
+            "Host": "127.0.0.1",
+            "Port": 3000
         },
-    },
+        "Api": {
+            "Http": {
+                "Enabled": true,
+                // "AllowCorsOrigins": null // string, Access-Control-Allow-Origin
+            }
+        },
+        "Event": {
+            "WebSocket": {
+                "Enabled": true
+            }
+            // "SSE": {
+            //     "Enabled": true
+            //     "AllowCorsOrigins": null, // string, Access-Control-Allow-Origin
+            //     "HeartbeatIntervalSeconds": 60
+            // },
+            // "WebHook": {
+            //     "Enabled": true
+            //     "TargetUrls": [] // url array
+            // }
+        }
+    }
 }
-
 ```

@@ -1,6 +1,22 @@
 # Milky 相关配置
 
-### Milky.Host
+## Milky.AccessToken
+
+- 类型: `string?`
+- 默认值: `null`
+
+Milky 服务用于验证的 Token\
+设置为 null 关闭验证
+
+```json5
+{
+    "Milky": {
+        "AccessToken": null
+    }
+}
+```
+
+## Milky.HttpServer.Host
 
 - 类型: `string`
 
@@ -20,12 +36,14 @@ Milky 服务监听的地址\
 ```json5
 {
     "Milky": {
-        "Host": "127.0.0.1"
+        "HttpServer": {
+            "Host": "127.0.0.1"
+        }
     }
 }
 ```
 
-### Milky.Port
+## Milky.HttpServer.Port
 
 - 类型: `number`
 
@@ -34,139 +52,165 @@ Milky 服务监听的端口
 ```json5
 {
     "Milky": {
-        "Port": 3000
-    }
-}
-```
-
-### Milky.Prefix
-
-- 类型: `string`
-- 默认值: `"/"`
-
-Milky 服务监听的路径前缀\
-设置为 `"/prefix"` 会使 API 路径为 `/prefix/api`, ws event 的路径为 `/prefix/event`
-
-```json5
-{
-    "Milky": {
-        "Prefix": "/"
-    }
-}
-```
-
-### Milky.AccessToken
-
-- 类型: `string`
-- 默认值: `null`
-
-Milky 服务用于验证的 Token\
-设置为 null 关闭验证
-
-```json5
-{
-    "Milky": {
-        "AccessToken": null
-    }
-}
-```
-
-### Milky.EnabledWebSocket
-
-- 类型: `boolean`
-- 默认值: `"true"`
-
-是否开启 WebSocket 服务
-
-```json5
-{
-    "Milky": {
-        "EnabledWebSocket": true
-    }
-}
-```
-
-### Milky.WebHook
-
-- 类型: `object | null`
-- 默认值: `null`
-
-设置为 `null` 以禁用 WebHook 服务
-
-```json5
-{
-    "Milky": {
-        "WebHook": null
-    }
-}
-```
-
-#### Milky.WebHook.Url
-
-- 类型: `string`
-
-WebHook 目标 URL
-
-```json5
-{
-    "Milky": {
-        "WebHook": {
-            "Url": "http://127.0.0.1:3001/webhook"
+        "HttpServer":{
+            "Port": 3000
         }
     }
 }
 ```
 
-### Milky.Message.IgnoreBotMessage
+## Milky.Api.Http.Enabled
 
 - 类型: `boolean`
 - 默认值: `false`
 
-是否忽略 Bot 自己发送的消息
+是否开启 Api 的 Http 服务\
+必须显示设置开启才会监听对应路径
 
 ```json5
 {
     "Milky": {
-        "Message": {
-            "IgnoreBotMessage": false
-        }
-    }
-}
-```
-
-### Milky.Message.Cache.Policy
-
-- 类型: `enum`
-- 默认值: `"LRU"`
-- 可用值: `"LRU"` `"FIFO"`
-
-消息缓存所使用的淘汰策略
-
-```json5
-{
-    "Milky": {
-        "Message": {
-            "Cache": {
-                "Policy": "LRU"
+        "Api": {
+            "Http": {
+                "Enabled": false
             }
         }
     }
 }
 ```
 
-### Milky.Message.Cache.Capacity
+## Milky.Api.Http.AllowCorsOrigins
 
-- 类型: `number`
-- 默认值: `1000`
+- 类型: `string?`
+- 默认值: `null`
 
-消息缓存最大容量
+Api 的 Http 服务提供服务时带上的 Access-Control-Allow-Origin 头\
+设置为 null 时不会带上
 
 ```json5
 {
     "Milky": {
-        "Message": {
-            "Cache": {
-                "Policy": 1000
+        "Api": {
+            "Http": {
+                "AllowCorsOrigins": null
+            }
+        }
+    }
+}
+```
+
+## Milky.Event.WebSocket.Enabled
+
+- 类型: `boolean`
+- 默认值: `false`
+
+是否开启 Event 的 WebSocket 服务\
+必须显示设置开启才会监听对应路径
+
+```json5
+{
+    "Milky": {
+        "Event": {
+            "WebSocket": {
+                "Enabled": false
+            }
+        }
+    }
+}
+```
+
+## Milky.Event.SSE.Enabled
+
+- 类型: `boolean`
+- 默认值: `false`
+
+是否开启 Event 的 SSE 服务\
+必须显示设置开启才会监听对应路径
+
+```json5
+{
+    "Milky": {
+        "Event": {
+            "SSE": {
+                "Enabled": false
+            }
+        }
+    }
+}
+```
+
+## Milky.Event.SSE.AllowCorsOrigins
+
+- 类型: `string?`
+- 默认值: `null`
+
+Event 的 SSE 服务提供服务时带上的 Access-Control-Allow-Origin 头\
+设置为 null 时不会带上
+
+```json5
+{
+    "Milky": {
+        "Event": {
+            "SSE": {
+                "AllowCorsOrigins": null
+            }
+        }
+    }
+}
+```
+
+## Milky.Event.SSE.HeartbeatIntervalSeconds
+
+- 类型: `ulong`
+- 默认值: `60`
+
+Event 的 SSE 服务会发送注释消息用作心跳, 无法关闭
+
+```json5
+{
+    "Milky": {
+        "Event": {
+            "SSE": {
+                "HeartbeatIntervalSeconds": 60
+            }
+        }
+    }
+}
+```
+
+## Milky.Event.WebHook.Enabled
+
+- 类型: `boolean`
+- 默认值: `false`
+
+是否开启 Event 的 WebHook 服务\
+必须显示设置开启才会发送请求
+
+```json5
+{
+    "Milky": {
+        "Event": {
+            "WebHook": {
+                "Enabled": false
+            }
+        }
+    }
+}
+```
+
+## Milky.Event.WebHook.TargetUrls
+
+- 类型: `string[]`
+- 默认值: `[]`
+
+Event 的 WebHook 服务请求的地址
+
+```json5
+{
+    "Milky": {
+        "Event": {
+            "WebHook": {
+                "TargetUrls": []
             }
         }
     }

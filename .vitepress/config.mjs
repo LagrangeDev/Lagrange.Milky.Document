@@ -55,7 +55,7 @@ export default defineConfig({
                     },
                     {
                         text: "Lagrange.Core 相关",
-                        link: "/configuration/core",
+                        link: "/configuration/lagrange",
                     },
                     {
                         text: "Milky 相关",

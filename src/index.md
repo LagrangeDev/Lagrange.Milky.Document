@@ -12,5 +12,5 @@ hero:
       link: /configuration/overview
     - theme: "alt"
       text: Github
-      link: https://github.com/LagrangeDev/LagrangeV2/tree/main/Lagrange.Milky
+      link: https://github.com/LagrangeDev/Lagrange.Core/tree/main/Lagrange.Milky
 ---
